@@ -10,6 +10,9 @@ Added
 - `HiddifyCli srun` applies a changed config on `SIGHUP` without a restart where it can. A change of only the users of an inbound
   cuts nobody else: a removed user is disconnected, a new one can connect, and the others keep their connections. What cannot be
   changed that way restarts as before (hiddify-sing-box/docs/hiddify/features/live-users.en.md).
+- `HiddifyCli srun --state-file FILE` writes how often the service started, applied a config without a restart, and refused one, and
+  why, so the program that sends `SIGHUP` knows what it did.
+- `HiddifyCli scheck -c FILE` checks a config of `srun` without running it.
 - `keep-top-ports`: only the profile's proxies whose server is on one of these ports run. One with no single port (WARP,
   port hopping) stays only when `keep-top-protocols` names its protocol. The hop's `profile.filter` has it too.
 - `openconnect://` links take `secret` (the camouflage secret of an ocserv) and `bmtu` (the MTU of the network under the tunnel); the
